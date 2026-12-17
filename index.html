@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pátio 67 — Espaço de eventos (demonstração)</title>
+    <meta name="description" content="Demonstração de website para espaço de eventos e buffet. Projeto fictício.">
+    <meta name="theme-color" content="#171219">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pátio 67 — O cenário perfeito para seus melhores momentos">
+    <meta property="og:description" content="Demonstração de website para espaço de eventos e buffet. Projeto fictício.">
+    <meta property="og:locale" content="pt_BR">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/fx.css">
+    <script>
+      /* Marca que há JavaScript (liga o preloader e o estado inicial das animações). */
+      document.documentElement.classList.add("js");
+      setTimeout(function () { document.documentElement.classList.add("loaded"); }, 6000);
+    </script>
+    <noscript><style>.loader{display:none!important}</style></noscript>
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__in" id="loader-in"></div>
+      <p class="loader__pct"><span id="loader-pct">0</span>%</p>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="nav__logo" href="#hero">Pátio 67</a>
+      <button class="nav__toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menu">
+        <span>
+        </span>
+        <span>
+        </span>
+      </button>
+      <nav class="nav__links" id="nav-links" aria-label="Principal">
+        <a href="#experiencias">Experiências</a>
+        <a href="#espaco">O espaço</a>
+        <a href="#gastronomia">Gastronomia</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#montagem">Montagem</a>
+        <a href="#pacotes">Pacotes</a>
+      </nav>
+      <a class="btn btn--ghost nav__cta" href="#contato">Orçamento</a>
+    </header>
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="hero">
+        <div class="stage" id="stage">
+          <div class="layer" data-depth="0.015">
+            <div class="ph ph--bg">
+              <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=2200&q=85" alt="Vista panorâmica de um salão de eventos">
+              <span>Camada 1</span>
+            </div>
+          </div>
+          <div class="layer" data-depth="0.03">
+            <div class="ph ph--light">
+              <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=2200&q=85" alt="Iluminação ambiente de uma recepção">
+              <span>Camada 2</span>
+            </div>
+          </div>
+          <div class="layer" data-depth="0.05">
+            <div class="ph ph--tables">
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2200&q=85" alt="Mesas decoradas para uma celebração">
+              <span>Camada 3</span>
+            </div>
+          </div>
+          <div class="layer" data-depth="0.09">
+            <div class="ph ph--fore">
+              <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=2200&q=85" alt="Flores e taças em primeiro plano">
+              <span>Camada 4</span>
+            </div>
+          </div>
+          <div class="layer layer--text" data-depth="0.02">
+            <div class="hero__copy">
+              <h1>O cenário perfeito para seus melhores momentos.</h1>
+              <p>Experiências inesquecíveis começam com o ambiente certo.</p>
+              <div class="hero__actions">
+                <a class="btn" href="#espaco">Conhecer o espaço</a>
+                <a class="btn btn--ghost" href="#contato">Consultar disponibilidade</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo-note">Projeto demonstrativo fictício. Imagens são marcadores até a inclusão de fotografias reais.</p>
+      </section>
+      <!-- FAIXA CINÉTICA -->
+      <section class="marquee" aria-hidden="true">
+        <div class="marquee__row" data-dir="-1">
+          <div class="marquee__track"><span>Casamentos</span><i>✦</i><span>Corporativos</span><i>✦</i><span>Aniversários</span><i>✦</i><span>Confraternizações</span><i>✦</i><span>Recepções</span><i>✦</i></div>
+        </div>
+        <div class="marquee__row marquee__row--out" data-dir="1">
+          <div class="marquee__track"><span>Jardins</span><i>✦</i><span>Salões</span><i>✦</i><span>Buffet</span><i>✦</i><span>Iluminação</span><i>✦</i><span>Cerimonial</span><i>✦</i></div>
+        </div>
+      </section>
+      <!-- ABERTURA -->
+      <section class="statement" id="abertura">
+        <p class="statement__text" id="statement">O Pátio 67 reúne salões, jardins e cozinha própria no mesmo endereço, para que cada detalhe da sua celebração aconteça em um só lugar.</p>
+      </section>
+      <!-- EXPERIÊNCIAS -->
+      <section class="sec" id="experiencias">
+        <h2>Um espaço para cada celebração.</h2>
+        <div class="grid grid--3" id="exp-list">
+        </div>
+      </section>
+      <!-- ESPAÇO -->
+      <section class="sec sec--alt" id="espaco">
+        <h2>Conheça cada detalhe.</h2>
+        <p class="note">Informações demonstrativas, identificadas como fictícias.</p>
+        <div class="grid grid--4" id="esp-list">
+        </div>
+      </section>
+      <!-- GASTRONOMIA -->
+      <section class="sec" id="gastronomia">
+        <h2>Uma experiência que também se saboreia.</h2>
+        <div class="menu" id="gas-list">
+        </div>
+      </section>
+      <!-- UMA NOITE NO PÁTIO (scrollytelling) -->
+      <section class="story" id="historia" aria-labelledby="story-title">
+        <div class="story__pin">
+          <div class="story__top">
+            <p class="story__kicker">Do primeiro brinde à última dança</p>
+            <h2 id="story-title">Uma noite inteira, <em>um só endereço.</em></h2>
+          </div>
+          <div class="story__grid">
+            <div class="story__copy">
+              <article class="chap on" data-icon="bulb">
+                <div class="fx-icon fx-icon--lg" data-lottie="bulb"></div>
+                <p class="chap__time">17h · Chegada</p>
+                <h3>As luzes acendem.</h3>
+                <p>O jardim recebe os primeiros convidados com iluminação suave e música ambiente.</p>
+              </article>
+              <article class="chap" data-icon="rings">
+                <div class="fx-icon fx-icon--lg" data-lottie="rings"></div>
+                <p class="chap__time">19h · Cerimônia</p>
+                <h3>O momento do sim.</h3>
+                <p>Cerimônia e recepção no mesmo endereço, sem deslocamento entre uma e outra.</p>
+              </article>
+              <article class="chap" data-icon="cutlery">
+                <div class="fx-icon fx-icon--lg" data-lottie="cutlery"></div>
+                <p class="chap__time">21h · Jantar</p>
+                <h3>À mesa, sem pressa.</h3>
+                <p>Estações de buffet, serviço atento e mesas montadas do jeito que você escolher.</p>
+              </article>
+              <article class="chap" data-icon="note">
+                <div class="fx-icon fx-icon--lg" data-lottie="note"></div>
+                <p class="chap__time">23h · Pista</p>
+                <h3>A festa continua.</h3>
+                <p>Luz cênica, som e espaço para dançar até o último brinde da noite.</p>
+              </article>
+              <div class="rail" aria-hidden="true">
+                <div class="story__liquid" id="story-liquid"></div>
+                <div class="rail__bar"><i id="rail-fill"></i></div>
+                <ul><li class="on">17h</li><li>19h</li><li>21h</li><li>23h</li></ul>
+              </div>
+            </div>
+            <div class="story__media" aria-hidden="true">
+              <figure class="shot" style="--g1:#225560;--g2:#171219"><img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1400&q=80" alt="" loading="lazy"></figure>
+              <figure class="shot" style="--g1:#f2f3ae;--g2:#225560"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80" alt="" loading="lazy"></figure>
+              <figure class="shot" style="--g1:#16f792;--g2:#171219"><img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80" alt="" loading="lazy"></figure>
+              <figure class="shot" style="--g1:#8b4fa8;--g2:#171219"><img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1400&q=80" alt="" loading="lazy"></figure>
+              <div class="clock">
+                <svg viewBox="0 0 60 60" width="60" height="60"><circle cx="30" cy="30" r="27"/><line id="clk-h" x1="30" y1="30" x2="30" y2="16"/><line id="clk-m" x1="30" y1="30" x2="30" y2="10"/></svg>
+                <b id="clk-t">17:00</b>
+              </div>
+            </div>
+          </div>
+          <p class="story__note">Linha do tempo ilustrativa. Horários e descrições são demonstrativos.</p>
+        </div>
+      </section>
+      <!-- GALERIA -->
+      <section class="sec sec--alt" id="galeria">
+        <h2>Momentos que merecem ser lembrados.</h2>
+        <div class="filters" id="filters">
+          <button class="chip on" data-f="">Todos</button>
+          <button class="chip" data-f="Casamentos">Casamentos</button>
+          <button class="chip" data-f="Corporativos">Corporativos</button>
+          <button class="chip" data-f="Aniversários">Aniversários</button>
+          <button class="chip" data-f="Confraternizações">Confraternizações</button>
+        </div>
+        <div class="mosaic" id="gal-list">
+        </div>
+      </section>
+      <!-- MONTAGEM -->
+      <section class="sec" id="montagem">
+        <h2>Monte o seu ambiente.</h2>
+        <p class="note">Representação ilustrativa. Não é a planta nem a configuração real do espaço.</p>
+        <div class="mount">
+          <div class="mount__ctl">
+            <label>Disposição<select id="m-lay"><option value="round">Mesas redondas</option><option value="long">Mesa imperial</option><option value="rows">Plateia</option></select></label>
+            <label>Quantidade:<output id="m-nout">6</output><input id="m-n" type="range" min="2" max="12" value="6"></label>
+            <label>Decoração<select id="m-deco"><option value="none">Sem decoração</option><option value="floral">Arranjos florais</option><option value="lights">Cordão de luzes</option></select></label>
+            <button class="btn" id="m-send" type="button">Enviar esta ideia no WhatsApp</button>
+          </div>
+          <svg id="m-svg" viewBox="0 0 600 360" role="img" aria-label="Prévia ilustrativa de montagem">
+          </svg>
+        </div>
+      </section>
+      <!-- PACOTES -->
+      <section class="sec sec--alt" id="pacotes">
+        <h2>Encontre a experiência ideal.</h2>
+        <p class="note">Pacotes, valores e condições demonstrativos.</p>
+        <div class="tablewrap">
+          <table id="pkg">
+          </table>
+        </div>
+      </section>
+      <!-- CONTATO -->
+      <section class="sec sec--alt" id="contato">
+        <h2>Vamos planejar seu próximo evento?</h2>
+        <div class="forms">
+          <form id="quote" class="box">
+            <h3>Solicitar orçamento </h3>
+            <label>Nome<input name="nome" required></label>
+            <label>Contato<input name="contato" required></label>
+            <label>Tipo de evento<select name="tipo" id="q-tipo"></select></label>
+            <label>Convidados<input name="n" type="number" min="1"></label>
+            <label>Data desejada<input name="data" type="date"></label>
+            <label>Mensagem<textarea name="msg" rows="3"></textarea></label>
+            <button class="btn">Pedir orçamento no WhatsApp</button>
+          </form>
+          <form id="wiz" class="box">
+            <h3>Assistente de planejamento</h3>
+            <label>Tipo de evento<select name="tipo" id="w-tipo"></select></label>
+            <label>Número de convidados<input name="n" type="number" min="1" required></label>
+            <label>Data desejada<input name="data" type="date"></label>
+            <label class="chk"><input type="checkbox" name="buffet"> Precisa de buffet</label>
+            <label class="chk"><input type="checkbox" name="deco"> Precisa de decoração</label>
+            <label>Serviços adicionais<input name="extra" placeholder="Som, cerimonial..."></label>
+            <button class="btn">Gerar resumo e enviar no WhatsApp</button>
+            <pre id="w-out" hidden>
+            </pre>
+          </form>
+          <form id="visit" class="box">
+            <h3>Agendar visita</h3>
+            <label>Nome<input name="nome" required></label>
+            <label>Contato<input name="contato" required></label>
+            <label>Tipo de evento<select name="tipo" id="v-tipo"></select></label>
+            <label>Data desejada<input name="data" type="date"></label>
+            <label>Período<select name="per"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label>
+            <button class="btn">Solicitar visita no WhatsApp</button>
+          </form>
+        </div>
+        <div class="reach">
+          <p>Localização: [endereço fictício — substituir]</p>
+          <div class="reach__btns">
+            <a class="btn btn--ghost" id="wa-direct" href="#" rel="noopener" target="_blank">Falar no WhatsApp</a>
+            <a class="btn" href="#visit">Agendar uma visita</a>
+          </div>
+        </div>
+        <p class="note">Número de WhatsApp e endereço fictícios, em js/data.js.</p>
+      </section>
+    </main>
+    <button class="totop" id="totop" type="button" aria-label="Voltar ao topo"></button>
+    <script src="js/data.js">
+    </script>
+    <script src="js/parallax.js">
+    </script>
+    <script src="js/render.js">
+    </script>
+    <dialog id="lb">
+      <div class="ph" id="lb-ph">
+      </div>
+      <button class="btn btn--ghost" id="lb-x">Fechar</button>
+    </dialog>
+
+    <script src="js/features.js"></script>
+    <script src="js/mount.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/lib/lottie_light.min.js"></script>
+    <script src="js/lottie-data.js"></script>
+    <script src="js/fx.js"></script>
+  </body>
+</html>

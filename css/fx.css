@@ -1,0 +1,1036 @@
+/* ==========================================================================
+   Pátio 67 — camada de animações (fx.css + js/fx.js)
+   1) Preloader e progresso   2) Texto cinético   3) Scrollytelling
+   4) Líquido (botões, ondas, texto preenchido)   5) Lottie   6) Detalhes
+   Tudo respeita prefers-reduced-motion.
+   ========================================================================== */
+
+:root {
+  --fx-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fx-snap: cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+/* ---------- 1. Preloader com logo preenchendo em líquido ---------- */
+.loader {
+  display: none;
+}
+.js:not(.loaded) .loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: var(--bg);
+  transition: transform 0.95s var(--fx-snap);
+}
+.js:not(.loaded) .loader.out {
+  transform: translateY(-101%);
+}
+.loader__in {
+  width: min(78vw, 460px);
+}
+.loader__pct {
+  font: 500 0.85rem var(--sans);
+  letter-spacing: 0.2em;
+  color: var(--sage);
+  font-variant-numeric: tabular-nums;
+}
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 12;
+  background: linear-gradient(90deg, var(--copper), var(--sage));
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.nav {
+  transition:
+    transform 0.5s var(--fx-ease),
+    background 0.3s;
+}
+.nav.hide {
+  transform: translateY(-100%);
+}
+
+/* ---------- 2. Texto cinético ---------- */
+.kt .w {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.12em 0.04em 0.18em;
+  margin: -0.12em -0.04em -0.18em;
+}
+.kt .ch {
+  display: inline-block;
+  will-change: transform;
+}
+.fx .kt:not(.in) .ch {
+  opacity: 0;
+  transform: translateY(115%) rotate(7deg);
+  filter: blur(6px);
+}
+.kt .ch {
+  transition:
+    transform 0.95s var(--fx-ease) calc(var(--i) * 24ms),
+    opacity 0.7s var(--fx-ease) calc(var(--i) * 24ms),
+    filter 0.7s var(--fx-ease) calc(var(--i) * 24ms),
+    translate 0.28s ease-out,
+    rotate 0.28s ease-out,
+    color 0.28s ease-out;
+}
+.kt em .ch,
+.kt em {
+  font-style: italic;
+  color: var(--sage);
+}
+/* letras reagem ao cursor (hero) */
+.hero h1 .ch {
+  translate: 0 calc(var(--t, 0) * -16px);
+  rotate: calc(var(--t, 0) * -5deg);
+  color: color-mix(
+    in srgb,
+    var(--copper) calc(var(--t, 0) * 100%),
+    var(--text)
+  );
+}
+.hero h1 {
+  cursor: default;
+}
+
+/* entrada do restante do hero */
+.fx .hero__copy p,
+.fx .hero__actions {
+  transition:
+    opacity 0.9s var(--fx-ease) 0.9s,
+    transform 0.9s var(--fx-ease) 0.9s;
+}
+.fx .hero__actions {
+  transition-delay: 1.1s;
+}
+.fx .hero:not(.go) .hero__copy p,
+.fx .hero:not(.go) .hero__actions {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.fx .hero .ph {
+  transition: scale 2.2s var(--fx-ease);
+}
+.fx .hero:not(.go) .ph {
+  scale: 1.18;
+}
+.hero__copy {
+  will-change: transform, opacity;
+}
+.hero .ph {
+  will-change: transform;
+}
+
+/* faixa que acelera com a rolagem */
+.marquee {
+  overflow: hidden;
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  gap: clamp(0.4rem, 1.5vw, 1rem);
+}
+.marquee__row {
+  overflow: hidden;
+  will-change: transform;
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  padding-right: clamp(1.2rem, 3vw, 2.5rem);
+  will-change: transform;
+  font: 500 clamp(2.4rem, 8vw, 6.5rem) / 1.1 var(--serif);
+  white-space: nowrap;
+}
+.marquee__track i {
+  font-style: normal;
+  color: var(--copper);
+  font-size: 0.5em;
+}
+.marquee__row--out .marquee__track span {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+  transition: color 0.4s;
+}
+.marquee__row--out:hover .marquee__track span {
+  color: var(--sage);
+}
+
+/* texto que acende palavra por palavra com a rolagem */
+.statement {
+  padding: clamp(4rem, 12vw, 9rem) clamp(1.25rem, 6vw, 5rem)
+    clamp(2rem, 6vw, 4rem);
+}
+.statement__text {
+  font: 500 clamp(1.7rem, 4.2vw, 3.4rem) / 1.2 var(--serif);
+  max-width: 28ch;
+  max-width: 34ch;
+}
+.statement__text .sw {
+  opacity: var(--o, 0.18);
+  transition: opacity 0.25s linear;
+}
+
+/* ---------- 3. Scrollytelling: "Uma noite no Pátio" ---------- */
+.story {
+  position: relative;
+  height: 430vh;
+  background: var(--bg);
+}
+.story__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(0.8rem, 2vh, 1.6rem);
+  padding: 6.2rem clamp(1.25rem, 6vw, 5rem) 2.2rem;
+}
+.story__liquid {
+  width: min(100%, 430px);
+  margin-bottom: 0.4rem;
+  pointer-events: none;
+}
+.story__top,
+.story__grid,
+.story__note {
+  position: relative;
+  z-index: 1;
+}
+.story__kicker {
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 0.6rem;
+}
+.story h2 {
+  font: 500 clamp(1.9rem, 4vw, 3.4rem) / 1.08 var(--serif);
+  max-width: 22ch;
+}
+.story__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  min-height: 0;
+}
+.story__copy {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-content: center;
+  min-height: 0;
+}
+.story__copy .chap {
+  grid-area: 1 / 1;
+  align-self: center;
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(6px);
+  pointer-events: none;
+  transition:
+    opacity 0.6s var(--fx-ease),
+    translate 0.7s var(--fx-ease),
+    filter 0.6s var(--fx-ease);
+}
+.story__copy .chap.on {
+  opacity: 1;
+  translate: 0 0;
+  filter: none;
+  pointer-events: auto;
+}
+.chap__time {
+  color: var(--copper);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0.4rem 0 0.5rem;
+}
+.chap h3 {
+  font: 500 clamp(2rem, 4.2vw, 3.6rem) / 1.05 var(--serif);
+  margin-bottom: 0.8rem;
+}
+.chap p:last-child {
+  max-width: 34ch;
+  opacity: 0.85;
+}
+.rail {
+  grid-area: 2 / 1;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.2rem;
+}
+.rail__bar {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+}
+.rail__bar i {
+  display: block;
+  height: 100%;
+  background: var(--copper);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.rail ul {
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.45);
+}
+.rail li {
+  transition: color 0.4s;
+}
+.rail li.on {
+  color: var(--copper);
+}
+.story__media {
+  position: relative;
+  min-height: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  background: var(--surface);
+}
+.shot {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: radial-gradient(ellipse at 30% 30%, var(--g1), var(--g2) 75%);
+  will-change: clip-path;
+}
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+.clock {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  background: rgba(23, 18, 25, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.clock svg {
+  width: 44px;
+  height: 44px;
+}
+.clock circle {
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 2;
+}
+.clock line {
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-origin: 30px 30px;
+}
+.clock #clk-m {
+  stroke-width: 2;
+  stroke: var(--sage);
+}
+.clock b {
+  font: 500 1.7rem var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.story__note {
+  font-size: 0.75rem;
+  color: var(--sage);
+  align-self: end;
+}
+
+/* ---------- 4. Líquido ---------- */
+/* 4a. Botões, chips e linhas do cardápio: líquido sobe no hover */
+.btn,
+.chip,
+.menu > div {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  --fill: var(--sage);
+}
+.btn--ghost,
+.chip:not(.on) {
+  --fill: var(--copper);
+}
+.menu > div {
+  --fill: rgba(22, 247, 146, 0.09);
+}
+.btn::before,
+.chip::before,
+.menu > div::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -60%;
+  top: 0;
+  width: 220%;
+  aspect-ratio: 1;
+  background: var(--fill);
+  border-radius: 43%;
+  translate: 0 102%;
+  transition: translate 0.85s var(--fx-ease);
+  animation: fx-spin 7s linear infinite;
+  pointer-events: none;
+}
+.btn:hover::before,
+.btn:focus-visible::before,
+.chip:hover::before,
+.chip:focus-visible::before,
+.menu > div:hover::before {
+  translate: 0 -12%;
+}
+.btn--ghost:hover,
+.btn--ghost:focus-visible,
+.chip:not(.on):hover {
+  color: var(--bg);
+}
+.btn--ghost,
+.chip {
+  transition:
+    transform 0.3s var(--fx-ease),
+    color 0.35s 0.1s,
+    background 0.3s,
+    border-color 0.3s;
+}
+@keyframes fx-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.menu > div h3 {
+  transition:
+    letter-spacing 0.5s var(--fx-ease),
+    translate 0.5s var(--fx-ease);
+}
+.menu > div:hover h3 {
+  letter-spacing: 0.03em;
+  translate: 0.6rem 0;
+}
+.menu > div {
+  padding-inline: 0.5rem;
+}
+
+/* 4b. Ondas entre as seções */
+.sec,
+.story {
+  position: relative;
+}
+.wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 2;
+  height: clamp(28px, 4.5vw, 62px);
+  transform: translateY(-99%);
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--bg);
+}
+.wave--alt {
+  color: var(--surface);
+}
+.wave svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: 100%;
+  fill: currentColor;
+}
+.wave .b {
+  opacity: 0.45;
+  animation: fx-wave 14s linear infinite reverse;
+}
+.wave .f {
+  animation: fx-wave 9s linear infinite;
+}
+@keyframes fx-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 4c. Texto contornado que se enche de líquido */
+.lqt {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lqt__o {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.38);
+  stroke-width: 1.6;
+}
+.lqt__t {
+  font-family: var(--serif);
+  font-weight: 500;
+}
+.lqt__w {
+  animation: fx-lqw 6s linear infinite;
+}
+.lqt__w--b {
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+.lqt__w path {
+  fill: var(--copper);
+  opacity: var(--lo, 0.9);
+}
+.lqt__w--b path {
+  fill: var(--sage);
+  opacity: calc(var(--lo, 0.9) * 0.55);
+}
+@keyframes fx-lqw {
+  to {
+    transform: translateX(calc(var(--p) * -1));
+  }
+}
+.story .lqt {
+  --lo: 0.95;
+}
+.story .lqt__o {
+  stroke: rgba(255, 255, 255, 0.45);
+}
+
+/* 4d. Botão "voltar ao topo" cheio de líquido conforme a rolagem */
+.totop {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 9;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 20px;
+  pointer-events: none;
+  transition:
+    opacity 0.4s,
+    translate 0.5s var(--fx-ease),
+    scale 0.3s var(--fx-ease);
+}
+.totop.show {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+.totop:hover {
+  scale: 1.1;
+}
+.totop svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.totop .ring {
+  fill: rgba(23, 18, 25, 0.85);
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1.5;
+}
+.totop .lqw {
+  fill: var(--copper);
+  opacity: 0.85;
+}
+.totop .lqw--b {
+  fill: var(--sage);
+  opacity: 0.5;
+}
+.totop .arr {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px rgba(23, 18, 25, 0.9))
+    drop-shadow(0 0 1px rgba(23, 18, 25, 0.9));
+}
+
+/* 4e. Campo "Quantidade" com trilho preenchido */
+#m-n {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 8px;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    var(--copper) var(--pct, 50%),
+    rgba(255, 255, 255, 0.2) var(--pct, 50%)
+  );
+  cursor: pointer;
+}
+#m-n::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--copper);
+  transition: transform 0.2s var(--fx-ease);
+}
+#m-n:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+#m-n::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px var(--copper);
+}
+
+/* ---------- 5. Lottie ---------- */
+.fx-icon {
+  width: 56px;
+  height: 56px;
+  display: block;
+}
+.fx-icon--lg {
+  width: 76px;
+  height: 76px;
+}
+.fx-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.card .ph .fx-icon {
+  position: absolute;
+  z-index: 2;
+  left: 0.9rem;
+  top: 0.9rem;
+  width: 58px;
+  height: 58px;
+  padding: 9px;
+  background: rgba(23, 18, 25, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+.card__body > .fx-icon {
+  margin-bottom: 0.9rem;
+}
+.hero-spark {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  pointer-events: none;
+  z-index: 3;
+}
+.hero__copy {
+  position: relative;
+}
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+.confetti svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ---------- 6. Detalhes e microinterações ---------- */
+.card__in {
+  position: relative;
+  overflow: hidden;
+}
+.card__in::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(22, 247, 146, 0.16),
+    transparent 70%
+  );
+  transition: opacity 0.4s;
+}
+.card:hover .card__in::after {
+  opacity: 1;
+}
+.card .ph img {
+  transition: transform 0.9s var(--fx-ease);
+}
+.card:hover .ph img {
+  transform: scale(1.07);
+}
+.num {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  color: var(--copper);
+  font-weight: 600;
+}
+
+/* cards: entrada em cascata */
+.rv {
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+.card.rv:not(.in) {
+  transform: translateY(40px) scale(0.96);
+}
+
+/* galeria: imagens "abrem" com o scroll */
+.fx .mosaic .ph {
+  transition: clip-path 1.1s var(--fx-ease) calc(var(--d, 0) * 110ms);
+  clip-path: inset(0 0 0 0);
+}
+.mosaic .ph:not([hidden]) {
+  animation:
+    fx-pop 0.6s var(--fx-ease) both,
+    fx-float 5s ease-in-out calc(var(--d, 0) * -0.75s) infinite;
+}
+@keyframes fx-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes fx-pop {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+
+/* tabela: linhas em cascata */
+#pkg tbody tr {
+  transition:
+    opacity 0.7s var(--fx-ease) calc(var(--d, 0) * 90ms),
+    transform 0.7s var(--fx-ease) calc(var(--d, 0) * 90ms),
+    background 0.3s;
+}
+.fx #pkg:not(.in) tbody tr {
+  opacity: 0;
+  transform: translateX(-24px);
+}
+#pkg tbody tr:hover {
+  background: rgba(22, 247, 146, 0.07);
+}
+
+/* simulador de montagem */
+#m-svg.pop > * {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fx-pop-svg 0.55s var(--fx-ease) both;
+}
+@keyframes fx-pop-svg {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+/* formulários */
+.box {
+  transition:
+    border-color 0.4s,
+    transform 0.5s var(--fx-ease);
+}
+.box:focus-within {
+  border-color: var(--copper);
+  transform: translateY(-4px);
+}
+input,
+select,
+textarea {
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--copper);
+  box-shadow: 0 0 0 3px rgba(22, 247, 146, 0.22);
+}
+
+/* ---------- Movimento reduzido ---------- */
+@media (max-width: 860px) {
+  .story__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 0.9fr) minmax(0, 1fr);
+  }
+  .story__media {
+    order: -1;
+  }
+  .story__pin {
+    padding-top: 5.2rem;
+    padding-bottom: 1.4rem;
+  }
+  .story h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+  }
+  .story__kicker {
+    margin-bottom: 0.3rem;
+    font-size: 0.7rem;
+  }
+  .fx-icon--lg {
+    width: 56px;
+    height: 56px;
+  }
+  .chap h3 {
+    font-size: clamp(1.7rem, 7vw, 2.3rem);
+    margin-bottom: 0.4rem;
+  }
+  .story__note,
+  .story__liquid {
+    display: none;
+  }
+  .rail {
+    margin-top: 0.6rem;
+  }
+  .clock b {
+    font-size: 1.3rem;
+  }
+  .clock svg {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media (max-height: 700px) {
+  .story__liquid {
+    display: none;
+  }
+}
+@media (max-height: 640px) and (min-width: 861px) {
+  .story__kicker {
+    display: none;
+  }
+  .fx-icon--lg {
+    width: 52px;
+    height: 52px;
+  }
+}
+@media (hover: none) {
+  .btn:hover::before,
+  .chip:hover::before {
+    translate: 0 102%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader,
+  .kt .ch,
+  .wave svg *,
+  .lqt__w,
+  .btn::before,
+  .chip::before,
+  .menu > div::before,
+  .mosaic .ph:not([hidden]) {
+    animation: none !important;
+    transition: none !important;
+  }
+  .fx .kt:not(.in) .ch,
+  .fx .hero:not(.go) .hero__copy p,
+  .fx .hero:not(.go) .hero__actions,
+  .fx #pkg:not(.in) tbody tr {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .fx .mosaic .ph:not(.in) {
+    clip-path: none;
+  }
+  .fx .hero:not(.go) .ph {
+    scale: 1;
+  }
+  .story__copy .chap {
+    transition: none;
+  }
+  .statement__text .sw {
+    opacity: 1;
+  }
+}
+
+/* ajuste: aviso de localização não sobrepõe o texto acima */
+.reach + .note,
+.reach ~ .note {
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   Galeria estilo varal de fotos (polaroid + prendedor + corda)
+   ========================================================================== */
+#galeria .mosaic {
+  position: relative;
+  gap: 3.2rem 1.6rem;
+  padding-top: 2.5rem;
+  grid-auto-rows: 14rem;
+}
+
+/* corda que atravessa a galeria */
+#galeria .mosaic::before {
+  content: "";
+  position: absolute;
+  left: -2rem;
+  right: -2rem;
+  top: 1.1rem;
+  height: 7px;
+  border-radius: 7px;
+  background: repeating-linear-gradient(115deg, #d9b887 0 5px, #a8814f 5px 8px);
+  box-shadow: 0 5px 8px rgba(0, 0, 0, 0.35);
+  transform: rotate(-0.6deg);
+  pointer-events: none;
+}
+
+/* cartão da foto: moldura branca de polaroid, mais larga embaixo */
+#galeria .mosaic .ph {
+  --tilt: -2deg;
+  overflow: visible;
+  padding: 0.7rem 0.7rem 2.6rem;
+  background: linear-gradient(180deg, #f6efe2, #e8dcc6);
+  border: 0;
+  border-radius: 2px;
+  box-shadow:
+    0 14px 24px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  rotate: var(--tilt);
+  transform-origin: 50% 0; /* balança a partir do prendedor */
+  transition:
+    rotate 0.6s var(--fx-ease),
+    translate 0.5s var(--fx-ease),
+    box-shadow 0.4s,
+    clip-path 1.1s var(--fx-ease) calc(var(--d, 0) * 110ms);
+  clip-path: none !important; /* não corta o prendedor que sai para cima */
+}
+#galeria .mosaic .ph:nth-child(3n + 1) {
+  --tilt: -2.5deg;
+}
+#galeria .mosaic .ph:nth-child(3n + 2) {
+  --tilt: 1.6deg;
+}
+#galeria .mosaic .ph:nth-child(3n) {
+  --tilt: -1deg;
+}
+
+/* a foto em si, com aspecto de "tela" de câmera instantânea */
+#galeria .mosaic .ph img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5);
+  filter: saturate(1.05) contrast(1.03);
+}
+
+/* brilho diagonal sobre a foto (reflexo do vidro, como na referência) */
+#galeria .mosaic .ph::after {
+  content: "";
+  position: absolute;
+  inset: 0.7rem 0.7rem 2.6rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+/* prendedor de madeira */
+#galeria .mosaic .ph::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: -1.7rem;
+  left: 50%;
+  width: 1.05rem;
+  height: 3.1rem;
+  margin-left: -0.52rem;
+  border-radius: 3px 3px 2px 2px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.18),
+      transparent 30%,
+      transparent 70%,
+      rgba(0, 0, 0, 0.18)
+    ),
+    linear-gradient(180deg, #e7b873, #c98f45);
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.45);
+}
+
+/* ao passar o mouse a foto "balança" e se levanta */
+#galeria .mosaic .ph:hover {
+  rotate: 0deg;
+  translate: 0 -6px;
+  box-shadow: 0 22px 34px rgba(0, 0, 0, 0.55);
+  animation: fx-swing 0.9s var(--fx-ease);
+}
+@keyframes fx-swing {
+  25% {
+    rotate: 3deg;
+  }
+  55% {
+    rotate: -2deg;
+  }
+  80% {
+    rotate: 1deg;
+  }
+}
+
+/* a foto "cai" do varal ao entrar na tela */
+.fx #galeria .mosaic .ph:not(.in) {
+  opacity: 0;
+  translate: 0 -30px;
+  rotate: calc(var(--tilt) * 4);
+}
+.mosaic .ph {
+  transition-property: opacity, translate, rotate, box-shadow;
+}
+
+@media (max-width: 600px) {
+  #galeria .mosaic {
+    gap: 3rem 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #galeria .mosaic .ph:hover {
+    animation: none;
+  }
+  .fx #galeria .mosaic .ph:not(.in) {
+    opacity: 1;
+    translate: none;
+    rotate: var(--tilt);
+  }
+}
